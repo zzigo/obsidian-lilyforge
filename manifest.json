@@ -1,0 +1,10 @@
+{
+	"id": "lily-zztt",
+	"name": "lily-zztt",
+	"version": "1.0.0",
+	"minAppVersion": "0.0.1",
+	"description": "Lilypond parser and player for Obsidian",
+	"author": "zzigo",
+	"authorUrl": "https://zztt.org",
+	"isDesktopOnly": true
+}

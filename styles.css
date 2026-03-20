@@ -1,0 +1,209 @@
+.lily-block {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35rem;
+	margin: 0.35rem 0 0;
+	outline: none;
+}
+
+.lily-controls {
+	display: grid;
+	grid-template-columns: auto auto auto minmax(0, 1fr);
+	align-items: center;
+	gap: 0.35rem;
+	font-size: 0.78rem;
+	line-height: 1;
+	color: var(--text-muted);
+}
+
+.lily-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.2rem;
+	height: 1.2rem;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	cursor: pointer;
+	appearance: none;
+	box-shadow: none;
+	outline: none;
+}
+
+.lily-button:hover:not(:disabled),
+.lily-button:focus-visible:not(:disabled) {
+	color: var(--text-normal);
+	box-shadow: none;
+	outline: none;
+}
+
+.lily-button.is-active {
+	color: var(--text-normal);
+}
+
+.lily-button:disabled {
+	opacity: 0.28;
+	cursor: default;
+}
+
+.lily-button-console {
+	font-size: 0.74rem;
+	font-weight: 600;
+	letter-spacing: 0.06em;
+}
+
+.lily-icon {
+	width: 0.82rem;
+	height: 0.82rem;
+}
+
+.lily-progress {
+	position: relative;
+	height: 0.7rem;
+	margin-left: 0.1rem;
+	overflow: hidden;
+}
+
+.lily-progress::before {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+	transform: translateY(-50%);
+}
+
+.lily-progress-fill {
+	position: absolute;
+	left: 0;
+	right: 0;
+	top: 50%;
+	transform-origin: left center;
+	transform: translateY(-50%) scaleX(0);
+	border-bottom: 1px solid currentColor;
+}
+
+.lily-console {
+	margin: 0.15rem 0 0;
+	padding: 0;
+	font-family: var(--font-monospace);
+	font-size: 0.68rem;
+	line-height: 1.25;
+	color: var(--text-faint);
+	background: transparent;
+	border: 0;
+	white-space: pre;
+	overflow-x: auto;
+	overflow-y: auto;
+	max-height: calc(20 * 0.85rem);
+	scrollbar-width: thin;
+	box-shadow: none;
+}
+
+.lily-console.is-hidden {
+	display: none;
+}
+
+.lily-editor-panel {
+	margin-top: 0.15rem;
+	min-height: 10rem;
+	max-height: 18rem;
+	overflow: hidden;
+	border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.lily-editor-panel.is-hidden {
+	display: none;
+}
+
+.lily-editor-panel .cm-editor {
+	height: 100%;
+	background: color-mix(in srgb, var(--background-primary) 88%, transparent);
+	color: var(--text-normal);
+}
+
+.lily-editor-panel .cm-scroller {
+	overflow: auto;
+}
+
+.lily-editor-panel .cm-content {
+	font-family: var(--font-monospace);
+	font-size: 0.78rem;
+	line-height: 1.45;
+}
+
+.lily-editor-panel .cm-focused {
+	outline: none;
+}
+
+.lily-editor-panel .cm-lily-comment {
+	color: var(--text-faint) !important;
+	font-style: italic;
+}
+
+.lily-editor-panel .cm-lily-string {
+	color: #c0702f !important;
+}
+
+.theme-dark .lily-editor-panel .cm-lily-string {
+	color: #d9a15c !important;
+}
+
+.lily-editor-panel .cm-lily-command {
+	color: #2f6fbe !important;
+	font-weight: 600;
+}
+
+.theme-dark .lily-editor-panel .cm-lily-command {
+	color: #7bb4ff !important;
+}
+
+.lily-editor-panel .cm-lily-scheme {
+	color: #7a3fa1 !important;
+	font-weight: 600;
+}
+
+.theme-dark .lily-editor-panel .cm-lily-scheme {
+	color: #c497ff !important;
+}
+
+.lily-editor-panel .cm-lily-number {
+	color: #8f5b00 !important;
+}
+
+.theme-dark .lily-editor-panel .cm-lily-number {
+	color: #d4aa58 !important;
+}
+
+.lily-editor-panel .cm-lily-note {
+	color: #1b7a5e !important;
+	font-weight: 600;
+}
+
+.theme-dark .lily-editor-panel .cm-lily-note {
+	color: #63c6a6 !important;
+}
+
+.lily-editor-panel .cm-lily-symbol {
+	color: var(--text-accent) !important;
+	font-weight: 600;
+}
+
+.lily-editor-panel .cm-lily-brace {
+	color: var(--text-muted) !important;
+}
+
+.lily-render svg {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.lily-error {
+	color: var(--text-error);
+	white-space: pre-wrap;
+}
